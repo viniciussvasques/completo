@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+  CONFIGURAÇÃO MANUAL RÁPIDA - OUTLOOK
+  Use quando AutoDiscover travar
+═══════════════════════════════════════════════════════════════
+
+PASSO 1: Cancelar AutoDiscover
+  - Clique no X ou pressione ESC
+
+PASSO 2: Configuração Manual
+  - Clique em "Configuração Manual" ou "Configurações Avançadas"
+  - Selecione "IMAP"
+
+PASSO 3: Preencher Dados
+
+SERVIDORES:
+  Entrada (IMAP): mail.innexar.app
+  Porta IMAP: 993
+  Criptografia IMAP: SSL/TLS
+  
+  Saída (SMTP): mail.innexar.app
+  Porta SMTP: 587
+  Criptografia SMTP: STARTTLS
+
+LOGON:
+  Nome de usuário: email@dominio.com (COMPLETO)
+  Senha: Dhv@787475
+
+PASSO 4: Mais Configurações
+
+Aba "Servidor de Saída":
+  ☑ Meu servidor de saída requer autenticação
+  ☑ Usar as mesmas configurações do servidor de entrada
+
+Aba "Avançado":
+  IMAP: 993 (SSL/TLS)
+  SMTP: 587 (STARTTLS)
+
+PASSO 5: Testar e Salvar
+  - Testar Configurações da Conta
+  - Se OK, salvar
+
+═══════════════════════════════════════════════════════════════
+  EXEMPLO: comercial@innexar.app
+═══════════════════════════════════════════════════════════════
+
+Email: comercial@innexar.app
+Senha: Dhv@787475
+
+IMAP: mail.innexar.app:993 (SSL/TLS)
+SMTP: mail.innexar.app:587 (STARTTLS)
+
+Usuário: comercial@innexar.app
+Senha: Dhv@787475
+
+═══════════════════════════════════════════════════════════════
+

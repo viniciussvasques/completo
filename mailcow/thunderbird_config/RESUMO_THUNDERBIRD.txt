@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════
+  CONFIGURAÇÃO THUNDERBIRD - TODAS AS CONTAS
+═══════════════════════════════════════════════════════════════
+
+SENHA PARA TODAS: Dhv@787475
+
+SERVIDORES:
+  IMAP: mail.innexar.app:993 (SSL/TLS)
+  SMTP: mail.innexar.app:587 (STARTTLS)
+
+═══════════════════════════════════════════════════════════════
+  INNEXAR.APP (9 contas)
+═══════════════════════════════════════════════════════════════
+
+1. info@innexar.app
+2. contact@innexar.app
+3. commercial@innexar.app
+4. sales@innexar.app
+5. support@innexar.app
+6. admin@innexar.app
+7. noreply@innexar.app
+8. marketing@innexar.app
+9. finance@innexar.app
+
+═══════════════════════════════════════════════════════════════
+  MECANICA365.COM (9 contas)
+═══════════════════════════════════════════════════════════════
+
+1. info@mecanica365.com
+2. contato@mecanica365.com
+3. comercial@mecanica365.com
+4. vendas@mecanica365.com
+5. suporte@mecanica365.com
+6. admin@mecanica365.com
+7. noreply@mecanica365.com
+8. marketing@mecanica365.com
+9. financeiro@mecanica365.com
+
+═══════════════════════════════════════════════════════════════
+  COMO CONFIGURAR NO THUNDERBIRD
+═══════════════════════════════════════════════════════════════
+
+MÉTODO 1: AutoDiscover (Mais Rápido)
+1. Abra o Thunderbird
+2. Menu → Configurações de Conta → Adicionar Conta de Email
+3. Digite o email (ex: info@innexar.app)
+4. Digite a senha: Dhv@787475
+5. O Thunderbird detectará automaticamente!
+6. Repita para cada conta
+
+MÉTODO 2: Configuração Manual
+1. Menu → Configurações de Conta → Adicionar Conta de Email
+2. Clique em "Configuração Manual"
+3. Preencha:
+   - Tipo: IMAP
+   - Servidor: mail.innexar.app
+   - Porta: 993
+   - SSL/TLS: Sim
+   - Usuário: email@dominio.com
+   - Senha: Dhv@787475
+4. SMTP:
+   - Servidor: mail.innexar.app
+   - Porta: 587
+   - STARTTLS: Sim
+   - Autenticação: Sim
+
+ORGANIZAÇÃO:
+- O Thunderbird organiza automaticamente por conta
+- Você pode criar pastas para cada empresa
+- Use Filtros de Mensagem para organizar automaticamente
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "domains": {
+    "innexar.app": {
+      "imap": {
+        "hostname": "mail.innexar.app",
+        "port": 993,
+        "socketType": "SSL",
+        "username": "%EMAILADDRESS%",
+        "authentication": "password-cleartext"
+      },
+      "smtp": {
+        "hostname": "mail.innexar.app",
+        "port": 587,
+        "socketType": "STARTTLS",
+        "username": "%EMAILADDRESS%",
+        "authentication": "password-cleartext"
+      }
+    },
+    "mecanica365.com": {
+      "imap": {
+        "hostname": "mail.innexar.app",
+        "port": 993,
+        "socketType": "SSL",
+        "username": "%EMAILADDRESS%",
+        "authentication": "password-cleartext"
+      },
+      "smtp": {
+        "hostname": "mail.innexar.app",
+        "port": 587,
+        "socketType": "STARTTLS",
+        "username": "%EMAILADDRESS%",
+        "authentication": "password-cleartext"
+      }
+    }
+  }
+}

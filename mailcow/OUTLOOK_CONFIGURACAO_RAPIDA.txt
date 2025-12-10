@@ -1,0 +1,63 @@
+═══════════════════════════════════════════════════════════════
+  CONFIGURAÇÃO RÁPIDA - OUTLOOK
+═══════════════════════════════════════════════════════════════
+
+SERVIDORES:
+  IMAP: mail.innexar.app:993 (SSL/TLS)
+  SMTP: mail.innexar.app:587 (STARTTLS)
+
+CREDENCIAIS:
+  Senha padrão: Dhv@787475
+  Usuário: email@dominio.com (completo)
+
+═══════════════════════════════════════════════════════════════
+  CONTAS INNEXAR.APP
+═══════════════════════════════════════════════════════════════
+
+1. info@innexar.app
+2. contact@innexar.app
+3. commercial@innexar.app
+4. sales@innexar.app
+5. support@innexar.app
+6. admin@innexar.app
+7. noreply@innexar.app
+8. marketing@innexar.app
+9. finance@innexar.app
+
+═══════════════════════════════════════════════════════════════
+  CONTAS MECANICA365.COM
+═══════════════════════════════════════════════════════════════
+
+1. info@mecanica365.com
+2. contato@mecanica365.com
+3. comercial@mecanica365.com
+4. vendas@mecanica365.com
+5. suporte@mecanica365.com
+6. admin@mecanica365.com
+7. noreply@mecanica365.com
+8. marketing@mecanica365.com
+9. financeiro@mecanica365.com
+
+═══════════════════════════════════════════════════════════════
+  PASSO A PASSO OUTLOOK DESKTOP
+═══════════════════════════════════════════════════════════════
+
+1. Arquivo → Configurações da Conta → Configurações da Conta
+2. Novo... → Configuração manual → POP ou IMAP
+3. Preencher:
+   - Email: email@dominio.com
+   - Tipo: IMAP
+   - Servidor entrada: mail.innexar.app
+   - Servidor saída: mail.innexar.app
+   - Usuário: email@dominio.com
+   - Senha: Dhv@787475
+4. Mais Configurações:
+   - Aba "Avançado":
+     * IMAP: 993 (SSL/TLS)
+     * SMTP: 587 (STARTTLS)
+   - Aba "Servidor de Saída":
+     * ☑ Meu servidor requer autenticação
+5. Testar → Salvar
+
+═══════════════════════════════════════════════════════════════
+
