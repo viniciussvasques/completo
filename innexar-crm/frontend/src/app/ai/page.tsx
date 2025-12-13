@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { toast } from '@/components/Toast'
 import Button from '@/components/Button'
+import ActionConfirmationModal from '@/components/ActionConfirmationModal'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 interface Message {
@@ -14,6 +15,13 @@ interface Message {
   timestamp: string
 }
 
+interface PendingAction {
+  id: string
+  type: string
+  data: Record<string, any>
+  queue_id?: string
+}
+
 export default function AIPage() {
   const router = useRouter()
   const { t } = useLanguage()
@@ -21,6 +29,12 @@ export default function AIPage() {
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [user, setUser] = useState<any>(null)
+  const [pendingActions, setPendingActions] = useState<PendingAction[]>([])
+  const [confirmationModal, setConfirmationModal] = useState<{
+    isOpen: boolean
+    action: PendingAction | null
+  }>({ isOpen: false, action: null })
+  const [confirmingAction, setConfirmingAction] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   const scrollToBottom = () => {
@@ -99,8 +113,34 @@ export default function AIPage() {
 
       setMessages(prev => [...prev, aiMessage])
 
-      // Se uma ação foi executada, mostrar notificação
-      if (response.data.action_executed) {
+      // Handle new architecture response with queued actions
+      if (response.data.actions_queued && response.data.queued_actions) {
+        const newPendingActions = response.data.queued_actions
+          .filter((action: any) => !action.queued) // Only show actions that need confirmation
+          .map((action: any) => ({
+            id: action.action_id,
+            type: action.type,
+            data: action.data,
+            queue_id: action.queue_id
+          }))
+
+        if (newPendingActions.length > 0) {
+          setPendingActions(prev => [...prev, ...newPendingActions])
+
+          // Show first action for confirmation
+          setConfirmationModal({
+            isOpen: true,
+            action: newPendingActions[0]
+          })
+
+          toast.info(t('ai.actionsQueued'))
+        } else if (response.data.actions_queued > 0) {
+          // All actions were auto-executed
+          toast.success(t('ai.actionExecuted'))
+        }
+      }
+      // Legacy response handling
+      else if (response.data.action_executed) {
         toast.success(t('ai.actionExecuted'))
       }
 
@@ -109,6 +149,80 @@ export default function AIPage() {
       toast.error(t('ai.error'))
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleConfirmAction = async () => {
+    if (!confirmationModal.action) return
+
+    setConfirmingAction(true)
+
+    try {
+      // Call action executor to execute the queued action
+      const response = await api.post('/api/action-executor/execute-queued', {
+        queue_id: confirmationModal.action.queue_id,
+        action_id: confirmationModal.action.id
+      })
+
+      if (response.data.success) {
+        toast.success(t('ai.actionConfirmed'))
+
+        // Remove this action from pending actions
+        setPendingActions(prev =>
+          prev.filter(action => action.id !== confirmationModal.action!.id)
+        )
+
+        // Check if there are more pending actions
+        const remainingActions = pendingActions.filter(
+          action => action.id !== confirmationModal.action!.id
+        )
+
+        if (remainingActions.length > 0) {
+          // Show next action
+          setConfirmationModal({
+            isOpen: true,
+            action: remainingActions[0]
+          })
+        } else {
+          // Close modal
+          setConfirmationModal({ isOpen: false, action: null })
+        }
+      } else {
+        throw new Error(response.data.error || 'Failed to execute action')
+      }
+
+    } catch (error) {
+      console.error('Erro ao executar ação:', error)
+      toast.error(t('ai.actionFailed'))
+    } finally {
+      setConfirmingAction(false)
+    }
+  }
+
+  const handleCancelAction = () => {
+    if (!confirmationModal.action) return
+
+    toast.info(t('ai.actionCancelled'))
+
+    // Remove this action from pending actions
+    setPendingActions(prev =>
+      prev.filter(action => action.id !== confirmationModal.action!.id)
+    )
+
+    // Check if there are more pending actions
+    const remainingActions = pendingActions.filter(
+      action => action.id !== confirmationModal.action!.id
+    )
+
+    if (remainingActions.length > 0) {
+      // Show next action
+      setConfirmationModal({
+        isOpen: true,
+        action: remainingActions[0]
+      })
+    } else {
+      // Close modal
+      setConfirmationModal({ isOpen: false, action: null })
     }
   }
 
@@ -130,8 +244,31 @@ export default function AIPage() {
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)]">
       <div className="mb-6">
-        <h2 className="text-3xl font-bold text-gray-900">{t('ai.title')}</h2>
-        <p className="text-gray-600 mt-2">{t('ai.description')}</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-3xl font-bold text-gray-900">{t('ai.title')}</h2>
+            <p className="text-gray-600 mt-2">{t('ai.description')}</p>
+          </div>
+
+          {/* Pending Actions Indicator */}
+          {pendingActions.length > 0 && (
+            <div className="bg-yellow-100 border border-yellow-300 rounded-lg px-4 py-2">
+              <div className="flex items-center">
+                <svg className="h-5 w-5 text-yellow-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                </svg>
+                <div>
+                  <p className="text-sm font-medium text-yellow-800">
+                    {pendingActions.length} {pendingActions.length === 1 ? 'ação pendente' : 'ações pendentes'}
+                  </p>
+                  <p className="text-xs text-yellow-600">
+                    Confirmação necessária
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="flex-1 flex gap-6">
@@ -254,6 +391,15 @@ export default function AIPage() {
           </div>
         </div>
       </div>
+
+      {/* Action Confirmation Modal */}
+      <ActionConfirmationModal
+        isOpen={confirmationModal.isOpen}
+        action={confirmationModal.action}
+        onConfirm={handleConfirmAction}
+        onCancel={handleCancelAction}
+        loading={confirmingAction}
+      />
     </div>
   )
 }

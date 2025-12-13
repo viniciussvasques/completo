@@ -54,10 +54,19 @@ export default {
     capability4: 'Analyze and suggest sales strategies',
     actionExecuted: 'Action executed successfully!',
     actionFailed: 'Error executing action',
+    actionsQueued: 'Actions queued for execution',
+    confirmAction: 'Confirm Action',
+    actionPendingConfirmation: 'Waiting for user confirmation',
+    actionConfirmed: 'Action confirmed and executed',
+    actionCancelled: 'Action cancelled by user',
     creatingContact: 'Creating contact...',
     creatingOpportunity: 'Creating opportunity...',
     creatingActivity: 'Creating activity...',
-    updatingContact: 'Updating contact...'
+    updatingContact: 'Updating contact...',
+    reviewAction: 'Review action',
+    actionDetails: 'Action details',
+    confirmExecute: 'Confirm and Execute',
+    cancelAction: 'Cancel Action'
   },
 
   // Templates

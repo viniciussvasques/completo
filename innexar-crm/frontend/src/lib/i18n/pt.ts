@@ -54,10 +54,19 @@ export default {
     capability4: 'Analisar e sugerir estratégias de vendas',
     actionExecuted: 'Ação executada com sucesso!',
     actionFailed: 'Erro ao executar ação',
+    actionsQueued: 'Ações enfileiradas para execução',
+    confirmAction: 'Confirmar Ação',
+    actionPendingConfirmation: 'Aguardando confirmação do usuário',
+    actionConfirmed: 'Ação confirmada e executada',
+    actionCancelled: 'Ação cancelada pelo usuário',
     creatingContact: 'Criando contato...',
     creatingOpportunity: 'Criando oportunidade...',
     creatingActivity: 'Criando atividade...',
-    updatingContact: 'Atualizando contato...'
+    updatingContact: 'Atualizando contato...',
+    reviewAction: 'Revisar ação',
+    actionDetails: 'Detalhes da ação',
+    confirmExecute: 'Confirmar e Executar',
+    cancelAction: 'Cancelar Ação'
   },
 
   // Templates

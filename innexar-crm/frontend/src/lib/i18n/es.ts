@@ -54,10 +54,19 @@ export default {
     capability4: 'Analizar y sugerir estrategias de ventas',
     actionExecuted: '¡Acción ejecutada con éxito!',
     actionFailed: 'Error al ejecutar acción',
+    actionsQueued: 'Acciones en cola para ejecución',
+    confirmAction: 'Confirmar Acción',
+    actionPendingConfirmation: 'Esperando confirmación del usuario',
+    actionConfirmed: 'Acción confirmada y ejecutada',
+    actionCancelled: 'Acción cancelada por el usuario',
     creatingContact: 'Creando contacto...',
     creatingOpportunity: 'Creando oportunidad...',
     creatingActivity: 'Creando actividad...',
-    updatingContact: 'Actualizando contacto...'
+    updatingContact: 'Actualizando contacto...',
+    reviewAction: 'Revisar acción',
+    actionDetails: 'Detalles de la acción',
+    confirmExecute: 'Confirmar y Ejecutar',
+    cancelAction: 'Cancelar Acción'
   },
 
   // Plantillas

@@ -91,6 +91,25 @@ class ActionExecutorClient:
             logger.error(f"Failed to get stats: {e}")
             return {"error": str(e)}
 
+    async def execute_queued_action(self, queue_id: str, action_id: str) -> Dict[str, Any]:
+        """Execute a queued action that was previously confirmed"""
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout) as client:
+                response = await client.post(
+                    f"{self.base_url}/api/v1/execute-queued",
+                    json={
+                        "queue_id": queue_id,
+                        "action_id": action_id,
+                        "confirmed": True
+                    }
+                )
+                response.raise_for_status()
+                return response.json()
+
+        except Exception as e:
+            logger.error(f"Failed to execute queued action: {e}")
+            raise
+
     def is_available(self) -> bool:
         """Check if action-executor is available"""
         try:
