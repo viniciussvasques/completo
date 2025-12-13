@@ -9,10 +9,16 @@ from app.core.database import get_db
 from app.models.user import User
 from app.models.ai_config import AIConfig, AIModelStatus
 from app.api.ai import call_ai_api, get_active_ai_config
+from app.core.migration_config import migration_config
+from app.services.ai_service_client import ai_service_client
+from app.services.action_executor_client import action_executor_client
 from pydantic import BaseModel
 from typing import Dict, Any, Optional
 import json
 from datetime import datetime
+import logging
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["ai-public"])
 
@@ -20,6 +26,44 @@ class PublicAIRequest(BaseModel):
     message: str
     language: Optional[str] = "pt"
     context: Optional[Dict[str, Any]] = None
+
+async def _public_chat_with_new_architecture(
+    request: PublicAIRequest, db: AsyncSession
+) -> Dict[str, Any]:
+    """Public chat using new AI architecture (ai-service only, no actions)"""
+    try:
+        logger.info("Using NEW architecture for public chat")
+
+        # Call ai-service (force low temp for consistency, but no actions allowed)
+        ai_response = await ai_service_client.chat(
+            message=request.message,
+            context={"language": request.language, "public": True},
+            session_id=None,  # Public chat doesn't maintain sessions
+            force_low_temp=True,  # Consistent responses
+            max_tokens=1000
+        )
+
+        response_text = ai_response["response"]
+
+        # IMPORTANT: Public chat NEVER executes actions for security
+        # Just return the text response
+
+        return {
+            "response": response_text,
+            "timestamp": datetime.utcnow().isoformat(),
+            "language": request.language,
+            "architecture": "new",
+            "actions_blocked": True  # Public chat never executes actions
+        }
+
+    except Exception as e:
+        logger.error(f"New architecture public chat error: {e}")
+        if migration_config.should_fallback_on_failure():
+            logger.info("Falling back to legacy public chat")
+            raise  # Will be caught by main handler
+        else:
+            raise HTTPException(status_code=500, detail=f"New architecture failed: {str(e)}")
+
 
 @router.post("/chat")
 async def public_chat_with_ai(
@@ -30,6 +74,19 @@ async def public_chat_with_ai(
     Chat público com IA para o site
     Não requer autenticação, mas tem limitações (não pode executar ações no CRM)
     """
+
+    # Check if should use new architecture for public chat
+    if migration_config.can_use_partial_new_architecture():
+        try:
+            return await _public_chat_with_new_architecture(request, db)
+        except Exception as e:
+            if migration_config.should_fallback_on_failure():
+                logger.warning(f"New architecture public chat failed, falling back: {e}")
+            else:
+                raise
+
+    # Use legacy architecture (existing code)
+    logger.info("Using LEGACY architecture for public chat")
     try:
         # Buscar usuário admin padrão para contexto (mas não salvar mensagens associadas a ele)
         result = await db.execute(

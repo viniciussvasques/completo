@@ -6,13 +6,19 @@ from app.models.user import User
 from app.models.ai_config import AIConfig, AIModelStatus
 from app.models.ai_chat import AIChatMessage
 from app.api.dependencies import get_current_user, get_user_role_str
+from app.core.migration_config import migration_config
+from app.services.ai_service_client import ai_service_client
+from app.services.action_executor_client import action_executor_client
 from pydantic import BaseModel
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 import httpx
 import json
 import os
 import re
 from datetime import datetime
+import logging
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
@@ -393,6 +399,104 @@ async def _call_cohere_api(prompt: str, max_tokens: int, config: AIConfig) -> st
         data = response.json()
         return data["generations"][0]["text"]
 
+async def _chat_with_new_architecture(
+    request: AIRequest, db: AsyncSession, current_user: User
+) -> Dict[str, Any]:
+    """Chat using new AI architecture (ai-service + action-executor)"""
+    try:
+        logger.info(f"Using NEW architecture for user {current_user.id}")
+
+        # Call ai-service
+        ai_response = await ai_service_client.chat(
+            message=request.prompt,
+            context={"user_id": current_user.id},
+            force_low_temp=True,  # Always deterministic for actions
+            max_tokens=request.max_tokens
+        )
+
+        response_text = ai_response["response"]
+        actions = ai_response.get("actions", [])
+        session_id = ai_response.get("session_id")
+
+        # Queue actions for execution if any
+        queued_actions = []
+        if actions and migration_config.use_action_executor:
+            for action in actions:
+                try:
+                    queue_result = await action_executor_client.queue_action(
+                        action_type=action["type"],
+                        data=action["data"],
+                        session_id=session_id,
+                        user_id=current_user.id,
+                        mode="dry_run" if not migration_config.enable_action_confirmation else "require_confirmation"
+                    )
+                    queued_actions.append({
+                        "action_id": action["id"],
+                        "type": action["type"],
+                        "queued": True,
+                        "queue_id": queue_result.get("action_id")
+                    })
+                    logger.info(f"Action queued: {action['type']} for user {current_user.id}")
+                except Exception as e:
+                    logger.error(f"Failed to queue action {action['type']}: {e}")
+                    queued_actions.append({
+                        "action_id": action["id"],
+                        "type": action["type"],
+                        "queued": False,
+                        "error": str(e)
+                    })
+
+        # Save user message
+        user_message = AIChatMessage(
+            user_id=current_user.id,
+            role="user",
+            content=request.prompt,
+            message_metadata={"architecture": "new", "session_id": session_id}
+        )
+        db.add(user_message)
+
+        # Save AI response
+        ai_message = AIChatMessage(
+            user_id=current_user.id,
+            role="assistant",
+            content=response_text,
+            message_metadata={
+                "architecture": "new",
+                "actions_queued": len(queued_actions),
+                "queued_actions": queued_actions,
+                "diagnostics": ai_response.get("diagnostics", {}),
+                "session_id": session_id
+            }
+        )
+        db.add(ai_message)
+
+        await db.commit()
+
+        # Build response
+        result = {
+            "response": response_text,
+            "timestamp": datetime.utcnow().isoformat(),
+            "architecture": "new",
+            "actions_queued": len(queued_actions),
+            "queued_actions": queued_actions if queued_actions else None,
+            "session_id": session_id
+        }
+
+        # Add diagnostics if available
+        if "diagnostics" in ai_response:
+            result["diagnostics"] = ai_response["diagnostics"]
+
+        return result
+
+    except Exception as e:
+        logger.error(f"New architecture error: {e}")
+        if migration_config.should_fallback_on_failure():
+            logger.info("Falling back to legacy architecture")
+            raise  # Will be caught by main handler
+        else:
+            raise HTTPException(status_code=500, detail=f"New architecture failed: {str(e)}")
+
+
 @router.post("/chat")
 async def chat_with_ai(
     request: AIRequest,
@@ -400,6 +504,19 @@ async def chat_with_ai(
     current_user: User = Depends(get_current_user)
 ):
     """Chat geral com IA com suporte a ações"""
+
+    # Check if should use new architecture
+    if migration_config.should_use_new_architecture():
+        try:
+            return await _chat_with_new_architecture(request, db, current_user)
+        except Exception as e:
+            if migration_config.should_fallback_on_failure():
+                logger.warning(f"New architecture failed, falling back to legacy: {e}")
+            else:
+                raise
+
+    # Use legacy architecture (existing code)
+    logger.info(f"Using LEGACY architecture for user {current_user.id}")
     try:
         # Adicionar contexto do usuário e ferramentas disponíveis
         tools_description = """

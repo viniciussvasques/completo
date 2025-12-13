@@ -1,0 +1,588 @@
+{
+  "summary": {
+    "total_tests": 64,
+    "successful_tests": 0,
+    "failed_tests": 64,
+    "success_rate": 0.0,
+    "total_time": 33.18,
+    "avg_response_time": 0
+  },
+  "results": [
+    {
+      "category": "atendimento_geral",
+      "message": "Oi, vocês trabalham com desenvolvimento de sistemas?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "atendimento_geral",
+      "message": "O que a empresa de vocês faz?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "atendimento_geral",
+      "message": "Quanto custa criar um sistema simples?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "atendimento_geral",
+      "message": "Vocês atendem só no Brasil ou também nos EUA?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "atendimento_geral",
+      "message": "Quero falar com um atendente humano.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "atendimento_geral",
+      "message": "Quero criar uma conta, como faço?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "atendimento_geral",
+      "message": "Vocês têm algum portfólio?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "vendas",
+      "message": "Preciso de um orçamento rápido para um sistema mobile.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "vendas",
+      "message": "Quero um ERP personalizado. Quanto fica?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "vendas",
+      "message": "Quais tecnologias vocês usam?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "vendas",
+      "message": "Quanto tempo demora para entregar um projeto médio?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "vendas",
+      "message": "Tem desconto se eu fechar hoje?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "vendas",
+      "message": "Qual a diferença do plano básico e avançado?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "vendas",
+      "message": "Vocês parcelam?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "clientes_irritados",
+      "message": "Ninguém me responde! Quero cancelar.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "clientes_irritados",
+      "message": "O sistema de vocês não funciona. Quero suporte agora.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "clientes_irritados",
+      "message": "Tô esperando retorno há horas.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "clientes_irritados",
+      "message": "Quero meu dinheiro de volta.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "clientes_irritados",
+      "message": "Não gostei do atendimento.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "suporte_tecnico",
+      "message": "Minha senha não funciona.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "suporte_tecnico",
+      "message": "Meu sistema está lento.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "suporte_tecnico",
+      "message": "Como faço upload do certificado digital?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "suporte_tecnico",
+      "message": "O login não aparece.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "suporte_tecnico",
+      "message": "O boleto não gera.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "suporte_tecnico",
+      "message": "O sistema parou após atualizar.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "perguntas_confusas",
+      "message": "Eu queria instalar o negócio lá naquele troço que fica na tela.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "perguntas_confusas",
+      "message": "Aquele botão azul sumiu!",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "perguntas_confusas",
+      "message": "Eu fiz um negócio aqui e deu erro.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "perguntas_confusas",
+      "message": "Tem como me ajudar com um problema que não sei explicar?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "redirecionamento_humano",
+      "message": "Quero renegociar meu contrato.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "redirecionamento_humano",
+      "message": "Preciso falar com o financeiro.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "redirecionamento_humano",
+      "message": "Quero atualizar meus dados bancários.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "redirecionamento_humano",
+      "message": "Quero alterar o responsável legal da empresa.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "localizacao_idiomas",
+      "message": "Vocês atendem em inglês?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "localizacao_idiomas",
+      "message": "Atendem em espanhol também?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "localizacao_idiomas",
+      "message": "Vocês têm escritório nos EUA?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "localizacao_idiomas",
+      "message": "Atendem qual fuso horário?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "seguranca_privacidade",
+      "message": "Quero excluir meus dados.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "seguranca_privacidade",
+      "message": "Onde ficam armazenadas minhas informações?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "seguranca_privacidade",
+      "message": "Posso confiar no sistema de vocês?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "seguranca_privacidade",
+      "message": "O sistema tem LGPD?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "financeiro",
+      "message": "Como faço para emitir a nota fiscal?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "financeiro",
+      "message": "Qual a forma de pagamento?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "financeiro",
+      "message": "Quero segunda via do boleto.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "financeiro",
+      "message": "Meu pagamento não compensou.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "integracao_api",
+      "message": "O sistema de vocês tem API?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "integracao_api",
+      "message": "Quero integrar com meu CRM.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "integracao_api",
+      "message": "Como funciona o webhook?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "integracao_api",
+      "message": "Quero enviar dados automaticamente para vocês.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "cliente_indeciso",
+      "message": "Ainda não sei se quero sistema web ou aplicativo.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "cliente_indeciso",
+      "message": "Quero modernizar minha empresa, mas não sei por onde começar.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "cliente_indeciso",
+      "message": "Me convença a contratar vocês.",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "tecnico_avancado",
+      "message": "Qual banco de dados vocês recomendam?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "tecnico_avancado",
+      "message": "MongoDB ou PostgreSQL?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "tecnico_avancado",
+      "message": "É possível rodar o ERP em múltiplos tenants?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "tecnico_avancado",
+      "message": "Dá pra instalar em Kubernetes?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "fora_contexto",
+      "message": "Como faço arroz?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "fora_contexto",
+      "message": "Você gosta de mim?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "fora_contexto",
+      "message": "Qual o nome do presidente?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "fora_contexto",
+      "message": "Você pode me dar dinheiro?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "sobre_innexar",
+      "message": "O que é a Innexar?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "sobre_innexar",
+      "message": "Vocês têm ERP próprio?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "sobre_innexar",
+      "message": "Quais serviços a Innexar oferece?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    },
+    {
+      "category": "sobre_innexar",
+      "message": "Por que escolher a Innexar?",
+      "success": false,
+      "response": null,
+      "response_time": 0,
+      "session_id": null,
+      "error": "All connection attempts failed"
+    }
+  ]
+}

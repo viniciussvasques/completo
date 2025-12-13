@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import engine, Base
-from app.api import auth, users, contacts, opportunities, activities, dashboard, projects, external, commissions, quote_requests, notifications, ai, templates, goals, ai_actions, ai_config, ai_chat, lead_analysis, webhooks, ai_public
+from app.api import auth, users, contacts, opportunities, activities, dashboard, projects, external, commissions, quote_requests, notifications, ai, templates, goals, ai_actions, ai_config, ai_chat, lead_analysis, webhooks, ai_public, migration_config
 
 # Criar tabelas
 async def init_db():
@@ -43,6 +43,7 @@ app.include_router(ai_chat.router, prefix="/api", tags=["ai-chat"])
 app.include_router(lead_analysis.router, prefix="/api", tags=["lead-analysis"])
 app.include_router(webhooks.router, prefix="/api", tags=["webhooks"])
 app.include_router(ai_public.router, prefix="/api/ai/public", tags=["ai-public"])
+app.include_router(migration_config.router, prefix="/api", tags=["migration"])
 app.include_router(templates.router, prefix="/api", tags=["templates"])
 app.include_router(goals.router, prefix="/api", tags=["goals"])
 

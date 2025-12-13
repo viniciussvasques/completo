@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  ai-service:
+    build: .
+    container_name: innexar-ai-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Application
+      - APP_NAME=Innexar AI System
+      - DEBUG=false
+      - VERSION=1.0.0
+
+      # Server
+      - HOST=0.0.0.0
+      - PORT=8000
+
+      # Database (same as CRM)
+      - DATABASE_URL=${DATABASE_URL:-postgresql://user:pass@postgres:5432/crm}
+      - DB_SCHEMA=crm_ai
+
+      # LLM Providers
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OLLAMA_BASE_URL=http://localhost:11434
+
+      # Vector Database
+      - QDRANT_URL=http://qdrant:6333
+      - QDRANT_COLLECTION=innexar_docs
+
+      # CRM Integration
+      - CRM_API_URL=http://crm-backend:8000
+      - CRM_API_TOKEN=${CRM_API_TOKEN}
+
+      # Email
+      - SMTP_SERVER=${SMTP_SERVER:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SMTP_FROM=${SMTP_FROM:-noreply@innexar.app}
+
+      # Security
+      - JWT_SECRET=${JWT_SECRET:-change-this-in-production}
+      - JWT_ALGORITHM=HS256
+      - JWT_EXPIRATION_HOURS=24
+
+      # RAG Settings
+      - RAG_CHUNK_SIZE=1000
+      - RAG_CHUNK_OVERLAP=200
+      - RAG_TOP_K=5
+      - RAG_SIMILARITY_THRESHOLD=0.7
+
+      # Conversation Settings
+      - MAX_CONVERSATION_HISTORY=50
+      - CONVERSATION_TIMEOUT_HOURS=24
+
+      # Rate Limiting
+      - RATE_LIMIT_REQUESTS=100
+      - RATE_LIMIT_WINDOW_MINUTES=15
+
+      # Logging
+      - LOG_LEVEL=INFO
+
+    depends_on:
+      - qdrant
+      - postgres
+    networks:
+      - innexar-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    volumes:
+      - ./logs:/app/logs
+
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    container_name: innexar-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+      - qdrant_snapshots:/qdrant/snapshots
+    networks:
+      - innexar-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+networks:
+  innexar-network:
+    external: true
+
+volumes:
+  qdrant_data:
+  qdrant_snapshots:

@@ -1,0 +1,44 @@
+<svg width="420" height="140" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Leve gradiente no texto -->
+    <linearGradient id="text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#1A1A1A"/>
+    </linearGradient>
+    
+    <!-- Gradientes do ícone -->
+    <linearGradient id="grad-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1EC8FF"/>
+      <stop offset="100%" stop-color="#0068C9"/>
+    </linearGradient>
+    <linearGradient id="grad-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#89E6FF"/>
+      <stop offset="100%" stop-color="#0A4C8A"/>
+    </linearGradient>
+    
+    <!-- Sombra do ícone -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Ícone (com profundidade) -->
+  <g transform="translate(25, 30)" filter="url(#shadow)">
+    <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="url(#grad-front)"/>
+    <path d="M30 15 L45 30 L30 45 L15 30 Z" fill="url(#grad-inner)"/>
+  </g>
+
+  <!-- Texto Innexar aprimorado -->
+  <text x="130" y="88"
+    font-family="Segoe UI, Inter, Poppins, Arial, sans-serif"
+    font-weight="700"
+    font-size="52"
+    fill="url(#text-grad)"
+    letter-spacing="1.5">
+    <tspan>Inn</tspan>
+    <tspan fill="#0078FF">e</tspan>
+    <tspan>xa</tspan>
+    <tspan fill="#00C2FF">r</tspan>
+  </text>
+</svg>
+

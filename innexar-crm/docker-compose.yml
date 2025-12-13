@@ -108,6 +108,43 @@ services:
       - "traefik.http.services.crm-frontend.loadbalancer.server.port=3000"
       - "traefik.docker.network=traefik-network"
 
+  # New AI Architecture Services (uncomment when ready to migrate)
+  # ai-service:
+  #   build:
+  #     context: ../services/ai-service
+  #     dockerfile: Dockerfile
+  #   container_name: ai-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - OPENAI_API_KEY=${OPENAI_API_KEY}
+  #     - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+  #     - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+  #     - QDRANT_URL=http://qdrant:6333
+  #   depends_on:
+  #     - qdrant
+  #   networks:
+  #     - traefik-network
+  #
+  # action-executor:
+  #   build:
+  #     context: ../services/action-executor
+  #     dockerfile: Dockerfile
+  #   container_name: action-executor
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - redis
+  #   networks:
+  #     - traefik-network
+  #
+  # qdrant:
+  #   image: qdrant/qdrant:v1.7.4
+  #   container_name: qdrant
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./data/qdrant:/qdrant/storage
+  #   networks:
+  #     - traefik-network
+
 networks:
   traefik-network:
     external: true
