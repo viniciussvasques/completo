@@ -5,7 +5,9 @@ AI Platform service com suporte multi-provider LLM, RAG e parsing determinístic
 ## Funcionalidades
 
 - **Multi-Provider LLM**: OpenAI, Anthropic, Google Gemini, Ollama
-- **RAG Integration**: Busca semântica com Qdrant (opcional)
+- **RAG Avançado**: Sistema completo de ingestão e busca semântica
+- **Document Processing**: Suporte a PDF, DOCX, TXT, Markdown
+- **Admin API**: Upload e gerenciamento de documentos via API
 - **Action Parsing Determinístico**: Extração confiável de ações com temperature=0.0
 - **Controle de Temperatura**: Automático baseado no contexto (ações vs conversação)
 - **Health Checks**: Monitoramento de disponibilidade dos providers
@@ -124,6 +126,72 @@ Inclui exemplos de:
 - Parsing de ações determinístico
 - Uso do provider manager
 - Busca RAG
+
+## RAG System
+
+### Document Ingestion
+
+O sistema suporta ingestão de vários tipos de documentos:
+
+- **PDF**: Extração de texto completo
+- **DOCX**: Processamento de documentos Word
+- **TXT/MD**: Arquivos de texto simples
+- **Chunking**: Divisão inteligente em chunks com sobreposição
+- **Metadata**: Rastreamento de fonte, tipo e timestamps
+
+### API de Administração
+
+#### Upload de Documentos
+```bash
+curl -X POST "http://localhost:8000/api/v1/admin/upload" \
+  -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
+  -F "file=@document.pdf" \
+  -F 'metadata={"category": "manual", "version": "1.0"}'
+```
+
+#### Listar Documentos
+```bash
+curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
+  "http://localhost:8000/api/v1/admin/documents"
+```
+
+#### Estatísticas do Sistema
+```bash
+curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
+  "http://localhost:8000/api/v1/admin/stats"
+```
+
+### Scripts de Linha de Comando
+
+#### Ingestão de Documentos
+```bash
+# Arquivo único
+python scripts/ingest_documents.py document.pdf --category manual
+
+# Diretório completo
+python scripts/ingest_documents.py /path/to/docs --recursive --metadata '{"source": "docs"}'
+
+# Forçar reprocessamento
+python scripts/ingest_documents.py document.pdf --force
+```
+
+#### Status do Sistema
+```bash
+python scripts/rag_status.py
+```
+
+### Configuração
+
+Variáveis de ambiente para RAG:
+
+```bash
+# Qdrant
+QDRANT_URL=http://localhost:6333
+QDRANT_API_KEY=your_qdrant_key
+
+# Admin API
+ADMIN_API_TOKEN=your_secure_token
+```
 
 ## Architecture
 
