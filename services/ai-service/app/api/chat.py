@@ -8,6 +8,10 @@ from app.core.actions import extract_actions_from_text
 from app.core.providers.provider_manager import provider_manager
 from app.core.rag.rag_service import rag_service
 from app.core.config import settings
+from app.monitoring.metrics import (
+    record_provider_request, record_rag_search,
+    record_action_parse, ERRORS
+)
 import logging
 
 logger = logging.getLogger(__name__)
@@ -30,6 +34,9 @@ async def chat(req: ChatRequest):
                 context_text = rag_result["context"]
                 prompt = f"Context from knowledge base:\n{context_text}\n\nUser question: {req.message}"
                 rag_context = rag_result
+                record_rag_search("success")
+            else:
+                record_rag_search("no_results")
 
         # Determine temperature (deterministic for actions)
         temperature = settings.deterministic_temperature if req.force_low_temp else settings.default_temperature
@@ -43,10 +50,30 @@ async def chat(req: ChatRequest):
         )
 
         if provider_response.error:
+            record_provider_request(
+                provider=provider or "unknown",
+                model=provider_response.model_used,
+                status="error"
+            )
             raise HTTPException(status_code=500, detail=f"LLM generation failed: {provider_response.error}")
+
+        # Record successful provider request
+        record_provider_request(
+            provider=provider or "auto",
+            model=provider_response.model_used,
+            status="success",
+            latency=provider_response.latency,
+            tokens_used=provider_response.usage
+        )
 
         # Extract actions from response
         actions = extract_actions_from_text(provider_response.text)
+
+        # Record action parsing metrics
+        if actions:
+            record_action_parse("success", actions)
+        else:
+            record_action_parse("no_actions")
 
         # Build diagnostics
         diagnostics = {
@@ -81,6 +108,13 @@ async def chat(req: ChatRequest):
 async def parse_actions(req: ParseActionsRequest):
     """Endpoint to parse actions from text without LLM generation"""
     actions = extract_actions_from_text(req.text)
+
+    # Record action parsing metrics
+    if actions:
+        record_action_parse("success", actions)
+    else:
+        record_action_parse("no_actions")
+
     return ParseActionsResponse(actions=actions)
 
 

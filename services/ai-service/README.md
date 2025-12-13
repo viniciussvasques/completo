@@ -100,6 +100,47 @@ Parse de ações sem gerar resposta LLM.
 ### GET /v1/health
 Health check com status dos providers.
 
+## Observabilidade & Monitoramento
+
+### Métricas Prometheus
+
+O serviço expõe métricas detalhadas em `/metrics`:
+
+```bash
+# Principais métricas
+ai_service_requests_total{method, endpoint, status}  # Total de requests
+ai_service_request_duration_seconds{method, endpoint} # Latência
+ai_service_provider_requests_total{provider, model}   # Uso de providers
+ai_service_rag_searches_total{status}                 # Buscas RAG
+ai_service_action_parses_total{result}                # Parsing de ações
+```
+
+### Monitoramento
+
+#### Health Checks
+- **GET /health**: Status básico do serviço
+- **GET /metrics**: Métricas detalhadas Prometheus
+- Health checks automáticos via Docker
+
+#### Scripts de Monitoramento
+
+```bash
+# Verificar status do sistema
+python scripts/monitor_system.py
+
+# Diagnóstico completo
+python scripts/diagnose_system.py
+
+# Monitoramento contínuo
+python scripts/monitor_system.py --continuous --interval 30
+```
+
+### Alertas
+
+O sistema gera alertas automáticos para:
+- **CRÍTICO**: Serviço indisponível, nenhum provider ativo
+- **AVISO**: Resposta lenta, poucos providers, RAG indisponível
+
 ## Tests
 
 ```bash
@@ -111,8 +152,9 @@ pytest tests/
 - Parsing determinístico de ações
 - Controle de temperatura
 - Gerenciamento de providers
-- Integração de API
-- Configurações
+- Integração de API completa
+- Validação de configuração
+- Testes de ação
 
 ## Exemplos
 
