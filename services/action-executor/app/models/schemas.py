@@ -114,3 +114,18 @@ class QueueActionResponse(BaseModel):
     action_id: str
     queued: bool
     estimated_processing_time: Optional[int] = None  # seconds
+
+
+class ExecuteQueuedRequest(BaseModel):
+    """Request to execute a queued action"""
+    queue_id: str
+    action_id: str
+    confirmed: bool = True
+
+
+class ExecuteQueuedResponse(BaseModel):
+    """Response after executing a queued action"""
+    action_id: str
+    success: bool
+    result: Optional[Dict[str, Any]] = None
+    error: Optional[str] = None

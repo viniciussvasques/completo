@@ -7,16 +7,14 @@ COPY package*.json ./
 
 # Instalar dependências
 RUN npm install
+RUN npm install critters
 
 # Copiar código
 COPY . .
 
-# Build de produção
-RUN npm run build
-
 # Expor porta
 EXPOSE 3000
 
-# Comando para produção
-CMD ["npm", "start"]
+# Comando para desenvolvimento
+CMD ["npm", "run", "dev"]
 

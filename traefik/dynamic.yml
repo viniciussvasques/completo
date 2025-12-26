@@ -1,0 +1,22 @@
+http:
+  routers:
+    innexar-website:
+      rule: "Host(`innexar.app`, `www.innexar.app`)"
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+      service: innexar-website
+      middlewares:
+        - https-redirect
+
+  services:
+    innexar-website:
+      loadBalancer:
+        servers:
+          - url: "http://site-innexar-innexar-website:3000"
+  middlewares:
+    https-redirect:
+      redirectScheme:
+        scheme: https
+        permanent: true

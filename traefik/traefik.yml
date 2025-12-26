@@ -40,8 +40,70 @@ providers:
     exposedByDefault: false
     network: traefik-network
   file:
-    filename: /traefik.yml
+    filename: /dynamic.yml
     watch: true
+
+http:
+  routers:
+    
+    # CRM Frontend
+    crm-frontend:
+      rule: "Host(`sales.innexar.app`)"
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+      service: crm-frontend
+      middlewares:
+        - https-redirect
+
+    crm-frontend-http:
+      rule: "Host(`sales.innexar.app`)"
+      entryPoints:
+        - web
+      service: crm-frontend
+      middlewares:
+        - https-redirect
+
+    
+
+    # CRM API
+    crm-api:
+      rule: "Host(`api.sales.innexar.app`, `api.innexar.app`)"
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+      service: crm-api
+      middlewares:
+        - https-redirect
+
+    crm-api-http:
+      rule: "Host(`api.sales.innexar.app`, `api.innexar.app`)"
+      entryPoints:
+        - web
+      service: crm-api
+      middlewares:
+        - https-redirect
+
+  services:
+    crm-frontend:
+      loadBalancer:
+        servers:
+          - url: "http://crm-frontend:3000"
+
+    crm-api:
+      loadBalancer:
+        servers:
+          - url: "http://crm-backend:8000"
+
+    
+
+  middlewares:
+    https-redirect:
+      redirectScheme:
+        scheme: https
+        permanent: true
 
 log:
   level: INFO

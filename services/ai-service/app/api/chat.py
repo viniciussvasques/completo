@@ -51,7 +51,7 @@ async def chat(req: ChatRequest):
 
         if provider_response.error:
             record_provider_request(
-                provider=provider or "unknown",
+                provider=req.provider or "unknown",
                 model=provider_response.model_used,
                 status="error"
             )
@@ -59,7 +59,7 @@ async def chat(req: ChatRequest):
 
         # Record successful provider request
         record_provider_request(
-            provider=provider or "auto",
+            provider=req.provider or "auto",
             model=provider_response.model_used,
             status="success",
             latency=provider_response.latency,

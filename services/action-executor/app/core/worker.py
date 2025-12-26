@@ -38,9 +38,14 @@ class ActionWorker:
             if not self.redis:
                 await self.connect_redis()
 
-            # Create queue item
+            # Create queue item with JSON-serializable data
+            action_dict = action.dict()
+            # Convert datetime objects to ISO strings
+            if 'created_at' in action_dict and action_dict['created_at']:
+                action_dict['created_at'] = action_dict['created_at'].isoformat()
+
             queue_item = {
-                "action": action.dict(),
+                "action": action_dict,
                 "mode": mode.value,
                 "priority": priority,
                 "queued_at": action.created_at.isoformat()

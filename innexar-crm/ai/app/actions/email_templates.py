@@ -576,3 +576,4 @@ Equipe Innexar
 email_templates = EmailTemplates()
 
 
+

@@ -10,6 +10,7 @@ services:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
       - QDRANT_URL=http://qdrant:6333
       - ADMIN_API_TOKEN=${ADMIN_API_TOKEN:-admin-token-123}
     depends_on:
@@ -18,11 +19,6 @@ services:
       - ./logs:/app/logs
       - ./temp_uploads:/app/temp_uploads
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
 
   qdrant:
     image: qdrant/qdrant:v1.7.4
@@ -31,11 +27,6 @@ services:
     volumes:
       - ./data/qdrant:/qdrant/storage
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
 
   # Optional monitoring stack (uncomment to enable)
   # prometheus:

@@ -8,7 +8,8 @@ from .openai_provider import OpenAIProvider
 from .anthropic_provider import AnthropicProvider
 from .google_provider import GoogleProvider
 from .ollama_provider import OllamaProvider
-from ..schemas.chat import Provider
+from .groq_provider import GroqProvider
+from app.schemas.chat import Provider
 from ..config import settings
 import logging
 
@@ -50,6 +51,19 @@ class ProviderManager:
                     model="gemini-1.5-flash"
                 )
             )
+
+        # Groq
+        if settings.groq_api_key:
+            logger.info(f"Loading Groq provider with key: {settings.groq_api_key[:10]}...")
+            self.providers[Provider.GROQ] = GroqProvider(
+                ProviderConfig(
+                    api_key=settings.groq_api_key,
+                    model="llama3-70b-8192"  # Stable Groq model
+                )
+            )
+            logger.info(f"Groq provider loaded: {Provider.GROQ}")
+        else:
+            logger.warning("Groq API key not found, skipping Groq provider")
 
         # Ollama (always try to load, will check availability later)
         self.providers[Provider.OLLAMA] = OllamaProvider(

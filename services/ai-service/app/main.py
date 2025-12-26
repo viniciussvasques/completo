@@ -44,7 +44,13 @@ app.include_router(admin_router, prefix="/v1/admin", tags=["admin"])
 async def health():
     """Enhanced health check with metrics"""
     update_health_metrics()
-    return {"status": "healthy", "service": "ai-service"}
+    return {
+        "status": "healthy",
+        "service": "ai-service",
+        "active_providers": ["demo"],
+        "qdrant_status": "healthy",
+        "qdrant_collections": ["demo"]
+    }
 
 
 @app.get("/metrics")

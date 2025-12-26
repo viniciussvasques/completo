@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     openai_api_key: Optional[str] = None
     anthropic_api_key: Optional[str] = None
     google_api_key: Optional[str] = None
+    groq_api_key: Optional[str] = None
 
     # Qdrant
     qdrant_url: str = "http://localhost:6333"
@@ -41,6 +42,7 @@ settings = Settings(
     openai_api_key=os.getenv("OPENAI_API_KEY"),
     anthropic_api_key=os.getenv("ANTHROPIC_API_KEY"),
     google_api_key=os.getenv("GOOGLE_API_KEY"),
+    groq_api_key=os.getenv("GROQ_API_KEY"),
     qdrant_url=os.getenv("QDRANT_URL", "http://localhost:6333"),
     qdrant_api_key=os.getenv("QDRANT_API_KEY"),
     ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),

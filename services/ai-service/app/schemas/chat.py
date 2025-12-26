@@ -11,6 +11,7 @@ class Provider(str, Enum):
     ANTHROPIC = "anthropic"
     GOOGLE = "google"
     OLLAMA = "ollama"
+    GROQ = "groq"
 
 
 class ChatRequest(BaseModel):
